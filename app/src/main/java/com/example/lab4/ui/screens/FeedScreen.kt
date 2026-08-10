@@ -1,15 +1,6 @@
 package com.example.lab4.ui.screens
 
 /*
- * Respuestas de la Ruta B:
- * Si quito el weight de la columna del artículo, la columna toma solo el espacio
- * que necesita y la miniatura puede quedar desplazada o el texto no se ajusta
- * correctamente al espacio restante. El weight hace que la columna ocupe el
- * espacio disponible y que la miniatura conserve su tamaño fijo.
- *
- * El artículo recibe un Modifier porque la pantalla que lo coloca debe decidir
- * su margen y separación. Así el mismo componente puede reutilizarse en otra
- * pantalla con espaciados diferentes sin tener que editar su implementación.
  *
  * Declaración: esta implementación fue completada con apoyo de IA (Codex).
  */
