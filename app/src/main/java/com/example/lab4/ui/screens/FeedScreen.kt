@@ -2,8 +2,9 @@ package com.example.lab4.ui.screens
 
 /*
  * Laboratorio 6:
- * searchQuery y showShortReadsOnly usan rememberSaveable para conservar los
- * controles de la interfaz durante una recreación de la Activity.
+ * searchQuery, showShortReadsOnly, selectedTab y applauseCount usan
+ * rememberSaveable para conservar los controles de la interfaz durante una
+ * recreación de la Activity.
  *
  * Declaración: esta implementación fue completada con apoyo de IA (Codex).
  */
@@ -22,7 +23,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -52,7 +52,7 @@ fun FeedScreen(
     var searchQuery by rememberSaveable { mutableStateOf("") }
     var showShortReadsOnly by rememberSaveable { mutableStateOf(false) }
     var selectedTab by rememberSaveable { mutableStateOf(ALL_TAB) }
-    var applauseCount by remember { mutableStateOf(0) }
+    var applauseCount by rememberSaveable { mutableStateOf(0) }
 
     val normalizedQuery = searchQuery.trim()
     val visibleArticles = articles.filter { article ->
