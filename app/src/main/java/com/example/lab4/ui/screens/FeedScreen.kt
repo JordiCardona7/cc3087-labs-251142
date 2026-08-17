@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -50,6 +51,7 @@ fun FeedScreen(
     var searchQuery by rememberSaveable { mutableStateOf("") }
     var showShortReadsOnly by rememberSaveable { mutableStateOf(false) }
     var selectedTab by rememberSaveable { mutableStateOf(ALL_TAB) }
+    var applauseCount = 0
 
     val normalizedQuery = searchQuery.trim()
     val visibleArticles = articles.filter { article ->
@@ -104,11 +106,23 @@ fun FeedScreen(
                 color = Color(0xFF555555)
             )
         }
-        Text(
-            text = visibleArticles.size.toString() + " resultados",
-            fontWeight = FontWeight.Bold,
-            color = Color(0xFF242424)
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text(
+                text = visibleArticles.size.toString() + " resultados",
+                fontWeight = FontWeight.Bold,
+                color = Color(0xFF242424)
+            )
+            TextButton(onClick = { applauseCount += 1 }) {
+                Text(
+                    text = "Aplaudir · " + applauseCount,
+                    color = Color(0xFF242424)
+                )
+            }
+        }
         FeedDivider()
         if (visibleArticles.isEmpty()) {
             Column(
