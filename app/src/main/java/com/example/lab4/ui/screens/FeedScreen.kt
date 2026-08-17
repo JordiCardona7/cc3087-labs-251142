@@ -38,7 +38,9 @@ import com.example.lab4.ui.components.MediumArticle
 import com.example.lab4.ui.components.PublicationHeader
 
 private const val ALL_TAB = "Para ti"
-private val feedTabs = listOf(ALL_TAB, "Siguiendo", "Destacados")
+private const val FOLLOWING_TAB = "Siguiendo"
+private const val FEATURED_TAB = "Destacados"
+private val feedTabs = listOf(ALL_TAB, FOLLOWING_TAB, FEATURED_TAB)
 
 @Composable
 fun FeedScreen(
@@ -47,15 +49,21 @@ fun FeedScreen(
 ) {
     var searchQuery by rememberSaveable { mutableStateOf("") }
     var showShortReadsOnly by rememberSaveable { mutableStateOf(false) }
+    var selectedTab by rememberSaveable { mutableStateOf(ALL_TAB) }
 
     val normalizedQuery = searchQuery.trim()
     val visibleArticles = articles.filter { article ->
         val matchesSearch = normalizedQuery.isBlank() ||
             article.title.contains(normalizedQuery, ignoreCase = true) ||
             article.author.contains(normalizedQuery, ignoreCase = true)
-        val matchesDuration = !showShortReadsOnly || article.readTimeMinutes <= 5
+        val matchesDuration = !showShortReadsOnly || article.readingMinutes <= 5
+        val matchesTab = when (selectedTab) {
+            FOLLOWING_TAB -> article.isAuthorFollowed
+            FEATURED_TAB -> article.isFeatured
+            else -> true
+        }
 
-        matchesSearch && matchesDuration
+        matchesSearch && matchesDuration && matchesTab
     }
 
     Column(
@@ -72,7 +80,8 @@ fun FeedScreen(
         )
         FeedTabs(
             tabs = feedTabs,
-            selectedTab = ALL_TAB
+            selectedTab = selectedTab,
+            onTabSelected = { selectedTab = it }
         )
         OutlinedTextField(
             value = searchQuery,

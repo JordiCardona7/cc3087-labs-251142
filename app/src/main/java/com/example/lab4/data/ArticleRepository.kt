@@ -8,22 +8,28 @@ object ArticleRepository {
             author = "María Cifuentes",
             title = "El mapa mental detrás de una interfaz fluida",
             excerpt = "Cómo separar estado, datos y vista antes de que una pantalla crezca.",
-            readTimeMinutes = 6,
-            date = "8 ago"
+            readingMinutes = 6,
+            date = "8 ago",
+            isAuthorFollowed = false,
+            isFeatured = true
         ),
         Article(
             author = "Nicolás Batz",
             title = "Cuando automatizar pruebas sí acelera al equipo",
             excerpt = "Una guía breve para elegir qué validar primero en un proyecto móvil.",
-            readTimeMinutes = 7,
-            date = "5 ago"
+            readingMinutes = 7,
+            date = "5 ago",
+            isAuthorFollowed = true,
+            isFeatured = true
         ),
         Article(
             author = "Elena Quiroa",
             title = "La deuda técnica que cabe en una decisión pequeña",
             excerpt = "Por qué nombrar bien una pieza hoy evita horas de mantenimiento mañana.",
-            readTimeMinutes = 4,
-            date = "2 ago"
+            readingMinutes = 4,
+            date = "2 ago",
+            isAuthorFollowed = true,
+            isFeatured = false
         )
     )
 }
