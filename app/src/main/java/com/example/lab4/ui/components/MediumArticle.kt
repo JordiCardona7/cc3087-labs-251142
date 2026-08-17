@@ -69,7 +69,7 @@ fun MediumArticle(
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 Text(
-                    text = article.readTimeMinutes.toString() + " min de lectura",
+                    text = article.readingMinutes.toString() + " min de lectura",
                     fontSize = 12.sp,
                     color = Color(0xFF777777)
                 )
@@ -101,8 +101,10 @@ fun MediumArticlePreview() {
             author = "María Cifuentes",
             title = "El mapa mental detrás de una interfaz fluida",
             excerpt = "Cómo separar estado, datos y vista antes de que una pantalla crezca.",
-            readTimeMinutes = 6,
-            date = "8 ago"
+            readingMinutes = 6,
+            date = "8 ago",
+            isAuthorFollowed = true,
+            isFeatured = false
         ),
         avatarColor = Color(0xFFB86B77),
         thumbnailColor = Color(0xFFD9E8F5),
