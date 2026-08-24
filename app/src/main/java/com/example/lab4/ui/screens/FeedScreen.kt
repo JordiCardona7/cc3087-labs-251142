@@ -1,10 +1,8 @@
 package com.example.lab4.ui.screens
 
 /*
- * Laboratorio 6:
- * searchQuery, showShortReadsOnly, selectedTab y applauseCount usan
- * rememberSaveable para conservar los controles de la interfaz durante una
- * recreación de la Activity.
+ * Laboratorio 7:
+ * FeedScreen conserva el estado y FeedContent recibe valores y callbacks.
  *
  * Declaración: esta implementación fue completada con apoyo de IA (Codex).
  */
@@ -69,6 +67,33 @@ fun FeedScreen(
         matchesSearch && matchesDuration && matchesTab
     }
 
+    FeedContent(
+        visibleArticles = visibleArticles,
+        searchQuery = searchQuery,
+        onSearchQueryChange = { searchQuery = it },
+        showShortReadsOnly = showShortReadsOnly,
+        onShortReadsOnlyChange = { showShortReadsOnly = it },
+        selectedTab = selectedTab,
+        onTabSelected = { selectedTab = it },
+        applauseCount = applauseCount,
+        onApplaud = { applauseCount += 1 },
+        modifier = modifier
+    )
+}
+
+@Composable
+fun FeedContent(
+    visibleArticles: List<Article>,
+    searchQuery: String,
+    onSearchQueryChange: (String) -> Unit,
+    showShortReadsOnly: Boolean,
+    onShortReadsOnlyChange: (Boolean) -> Unit,
+    selectedTab: String,
+    onTabSelected: (String) -> Unit,
+    applauseCount: Int,
+    onApplaud: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -84,11 +109,11 @@ fun FeedScreen(
         FeedTabs(
             tabs = feedTabs,
             selectedTab = selectedTab,
-            onTabSelected = { selectedTab = it }
+            onTabSelected = onTabSelected
         )
         OutlinedTextField(
             value = searchQuery,
-            onValueChange = { searchQuery = it },
+            onValueChange = onSearchQueryChange,
             label = { Text("Buscar por título o autor") },
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
@@ -99,7 +124,7 @@ fun FeedScreen(
         ) {
             Switch(
                 checked = showShortReadsOnly,
-                onCheckedChange = { showShortReadsOnly = it }
+                onCheckedChange = onShortReadsOnlyChange
             )
             Text(
                 text = "Solo lecturas cortas",
@@ -117,7 +142,7 @@ fun FeedScreen(
                 fontWeight = FontWeight.Bold,
                 color = Color(0xFF242424)
             )
-            TextButton(onClick = { applauseCount += 1 }) {
+            TextButton(onClick = onApplaud) {
                 Text(
                     text = "Aplaudir · " + applauseCount,
                     color = Color(0xFF242424)
@@ -170,8 +195,36 @@ private val thumbnailColors = listOf(
 
 @Preview(showSystemUi = true, showBackground = true)
 @Composable
-fun FeedScreenPreview() {
+fun FeedContentWithResultsPreview() {
     com.example.lab4.ui.theme.Lab4Theme {
-        FeedScreen(articles = ArticleRepository.articles)
+        FeedContent(
+            visibleArticles = listOf(ArticleRepository.articles.first()),
+            searchQuery = "María",
+            onSearchQueryChange = {},
+            showShortReadsOnly = false,
+            onShortReadsOnlyChange = {},
+            selectedTab = ALL_TAB,
+            onTabSelected = {},
+            applauseCount = 3,
+            onApplaud = {}
+        )
+    }
+}
+
+@Preview(showSystemUi = true, showBackground = true)
+@Composable
+fun FeedContentEmptyPreview() {
+    com.example.lab4.ui.theme.Lab4Theme {
+        FeedContent(
+            visibleArticles = emptyList(),
+            searchQuery = "sin coincidencias",
+            onSearchQueryChange = {},
+            showShortReadsOnly = false,
+            onShortReadsOnlyChange = {},
+            selectedTab = ALL_TAB,
+            onTabSelected = {},
+            applauseCount = 3,
+            onApplaud = {}
+        )
     }
 }
